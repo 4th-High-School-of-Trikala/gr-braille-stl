@@ -34,4 +34,4 @@ options:
 
 ## License / Άδεια χρήσης
 
-MIT
+[GNU General Public License v3.0](LICENSE.md)
