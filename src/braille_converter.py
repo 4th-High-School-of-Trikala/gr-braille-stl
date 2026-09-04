@@ -38,12 +38,15 @@ def text_to_braille(text: str) -> List[BrailleSymbol]:
     i = 0
     while i < len(normalized_text):
         c = normalized_text[i]
+        previous_c = normalized_text[i-1] if i > 0 else None
 
         if c.isupper():
             out.append(xx.entries["special"]["CAPITAL"])
 
         if c.isnumeric():
-            out.append(xx.entries["special"]["NUMBER"])
+            if previous_c is None or not previous_c.isnumeric():
+                out.append(xx.entries["special"]["NUMBER"])
+
             out.append(xx.entries["numerical"][c])
             i += 1
             continue
