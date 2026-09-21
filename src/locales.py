@@ -33,6 +33,10 @@ class Locale:
         filtered_entries = {k: v for k, v in self.entries.items() if k != "special"}
         return [value for entry_values in filtered_entries.values() for value in entry_values]
 
+    def get_letters(self) -> List[str]:
+        filtered_entries = {k: v for k, v in self.entries.items() if k in ["consonants", "single_vowels"]}
+        return [value for entry_values in filtered_entries.values() for value in entry_values]
+
 def _import_locale(cc: str):
     """Import a Braille locale
 

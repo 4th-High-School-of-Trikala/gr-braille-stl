@@ -1,5 +1,6 @@
 from typing import List
 import unicodedata
+import importlib
 
 from braille_symbol import BrailleSymbol
 import locales
@@ -16,7 +17,9 @@ def text_to_braille(text: str) -> List[BrailleSymbol]:
 
     chars = gr.get_chars() + xx.get_chars()
 
-    normalized_text = unicodedata.normalize("NFD", text)
+    maps = importlib.import_module("maps.gr")
+
+    normalized_text = unicodedata.normalize("NFD", maps.map_start(text, gr))
 
     for c in normalized_text.lower():
         if c not in chars:
@@ -64,11 +67,4 @@ def text_to_braille(text: str) -> List[BrailleSymbol]:
 
         i += 1
 
-    # before we return, we need to move every stress back by 1
-    stress = gr.entries["misc"]["́"]
-
-    out = move_elements_back(out, stress)
-
-    return out
-
-
+    return maps.map_end(out, gr)
